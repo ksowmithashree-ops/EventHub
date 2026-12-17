@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ event.event_name }} | EventHub{% endblock %}
+{% block content %}
+<section class="detail-wrap">
+  <a class="back-link" href="{{ url_for('home') }}">← Back to events</a>
+  <div class="detail-card">
+    {% if event.banner_image %}<img class="detail-image" src="{{ event.banner_image }}" alt="{{ event.event_name }}">{% else %}<div class="detail-image image-placeholder"><span>{{ event.category or 'EVENT' }}</span></div>{% endif %}
+    <div class="detail-content"><span class="category">{{ event.category or 'EVENT' }}</span><h1>{{ event.event_name }}</h1>
+    <p class="detail-description">{{ event.description or 'Join us for this exciting experience.' }}</p>
+    <div class="detail-facts"><div><small>DATE</small><strong>{{ event.event_date.strftime('%d %B %Y') }}</strong></div><div><small>TIME</small><strong>{{ event.event_time }}</strong></div><div><small>LOCATION</small><strong>{{ event.venue_name }}, {{ event.city }}</strong></div><div><small>AVAILABLE</small><strong>{{ event.available_seats }} seats</strong></div></div>
+    <div class="booking-bar"><div><small>TICKET PRICE</small><strong class="price">{% if event.ticket_price == 0 %}Free{% else %}₹{{ '%.2f'|format(event.ticket_price) }}{% endif %}</strong></div>
+    {% if current_user %}<form method="post" action="{{ url_for('book_event', event_id=event.event_id) }}"><button class="button button-dark" {% if event.available_seats < 1 %}disabled{% endif %}>Book one ticket <span>→</span></button></form>{% else %}<a class="button button-dark" href="{{ url_for('login') }}">Log in to book <span>→</span></a>{% endif %}
+    </div></div>
+  </div>
+</section>
+{% endblock %}

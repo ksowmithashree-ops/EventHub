@@ -1,0 +1,123 @@
+
+{% extends "base.html" %}
+{% block title %}Organizer | EventHub{% endblock %}
+
+{% block content %}
+<section class="section page-section">
+
+    <span class="eyebrow dark-eyebrow">ORGANIZER STUDIO</span>
+
+    <h1>Manage your events</h1>
+
+    <p class="muted">
+        Submit an event and publish it instantly on EventHub.
+    </p>
+
+    <div class="organizer-layout">
+
+        <form method="post" class="panel form">
+
+            <h2>Create an event</h2>
+
+            <label>
+                Event name
+                <input name="event_name" required maxlength="150">
+            </label>
+
+            <label>
+                Description
+                <textarea name="description" rows="3"></textarea>
+            </label>
+
+            <label>
+                Category
+                <input name="category" placeholder="Music, Workshop, Sports...">
+            </label>
+
+            <div class="form-row">
+                <label>
+                    Date
+                    <input type="date" name="event_date" required>
+                </label>
+
+                <label>
+                    Time
+                    <input type="time" name="event_time" required>
+                </label>
+            </div>
+
+            <label>
+                Venue name
+                <input name="venue_name" required>
+            </label>
+
+            <label>
+                City
+                <input name="city" required>
+            </label>
+
+            <div class="form-row">
+                <label>
+                    Ticket price (₹)
+                    <input type="number" name="ticket_price"
+                           min="0" step="0.01" value="0" required>
+                </label>
+
+                <label>
+                    Total seats
+                    <input type="number" name="total_seats"
+                           min="1" max="10000" required>
+                </label>
+            </div>
+
+            <label>
+                Banner image URL
+                <span class="optional">(optional)</span>
+                <input type="url" name="banner_image"
+                       placeholder="https://...">
+            </label>
+
+            <button class="button button-dark full" type="submit">
+                Publish event →
+            </button>
+
+        </form>
+
+        <div class="panel">
+
+            <h2>Your published events</h2>
+
+            {% if events %}
+
+                {% for e in events %}
+
+                <div class="submission">
+
+                    <strong>{{ e.event_name }}</strong>
+
+                    <span class="status {{ e.status }}">
+                        {{ e.status }}
+                    </span>
+
+                    <small>
+                        {{ e.event_date }} · {{ e.city }}
+                    </small>
+
+                </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p class="muted">
+                    Your published events will appear here.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+{% endblock %}

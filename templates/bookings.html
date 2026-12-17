@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}My Bookings | EventHub{% endblock %}
+{% block content %}
+<section class="section page-section"><span class="eyebrow dark-eyebrow">YOUR EXPERIENCES</span><h1>My bookings</h1><p class="muted">Your tickets and booking history.</p>
+{% if bookings %}
+<div class="booking-list">
+{% for b in bookings %}
+<div class="booking-item"><div class="booking-date"><strong>{{ b.event_date.strftime('%d') }}</strong><span>{{ b.event_date.strftime('%b') }}</span></div>
+<div class="booking-info"><h3>{{ b.event_name }}</h3><p>{{ b.event_date.strftime('%d %b %Y') }} · {{ b.event_time }} · {{ b.venue_name }}</p><small>Booking #{{ b.booking_id }} · Ticket {{ b.ticket_code or 'Not issued' }}</small></div>
+<div class="booking-status"><span class="status {{ b.booking_status }}">{{ b.booking_status }}</span><span class="status {{ b.payment_status }}">{{ b.payment_status }}</span>{% if b.ticket_id %}<a href="{{ url_for('ticket_qr', ticket_id=b.ticket_id) }}" target="_blank" class="text-link">View QR ↗</a>{% endif %}</div></div>
+{% endfor %}</div>
+{% else %}<div class="empty-state"><div class="empty-icon">▦</div><h3>No bookings yet</h3><p>When you book an event, your tickets will appear here.</p><a class="button button-dark" href="{{ url_for('home') }}">Explore events</a></div>{% endif %}
+</section>
+{% endblock %}

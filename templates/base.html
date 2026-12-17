@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}EventHub{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark">E</span> Event<span>Hub</span></a>
+    <div class="nav-links">
+      <a href="{{ url_for('home') }}">Explore</a>
+      {% if current_user %}
+        <a href="{{ url_for('my_bookings') }}">My Bookings</a>
+        {% if current_role in ['organizer','admin'] %}<a href="{{ url_for('organizer_events') }}">Organizer</a>{% endif %}
+        {% if current_role == 'admin' %}<a href="{{ url_for('admin_dashboard') }}">Admin</a>{% endif %}
+        <span class="welcome">Hi, {{ current_user }}</span>
+        <a class="nav-cta" href="{{ url_for('logout') }}">Logout</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Log in</a>
+        <a class="nav-cta" href="{{ url_for('register') }}">Get started</a>
+      {% endif %}
+    </div>
+  </nav>
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-wrap">
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">
+    <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark">E</span> Event<span>Hub</span></a>
+    <p>Discover events. Book tickets. Make memories.</p>
+    <small>EventHub student project · Local development version</small>
+  </footer>
+</body>
+</html>

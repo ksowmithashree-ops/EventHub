@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Admin dashboard | EventHub{% endblock %}
+{% block content %}
+<section class="section page-section"><span class="eyebrow dark-eyebrow">PLATFORM CONTROL</span><h1>Admin dashboard</h1><p class="muted">Review events before they appear to the public.</p>
+{% if events %}<div class="admin-list">{% for e in events %}<div class="admin-item"><div><h3>{{ e.event_name }}</h3><p>{{ e.event_date }} · {{ e.venue_name }}, {{ e.city }} · ₹{{ e.ticket_price }}</p></div><div class="admin-actions"><form method="post" action="{{ url_for('admin_event_action',event_id=e.event_id,action='approve') }}"><button class="button button-dark">Approve</button></form><form method="post" action="{{ url_for('admin_event_action',event_id=e.event_id,action='cancel') }}"><button class="button button-outline">Cancel</button></form></div></div>{% endfor %}</div>{% else %}<div class="empty-state"><h3>You're all caught up.</h3><p>No events are waiting for approval.</p></div>{% endif %}
+</section>
+{% endblock %}

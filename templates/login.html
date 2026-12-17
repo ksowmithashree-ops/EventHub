@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Log in | EventHub{% endblock %}
+{% block content %}
+<section class="auth-wrap"><div class="auth-panel"><span class="eyebrow dark-eyebrow">WELCOME BACK</span><h1>Log in to EventHub</h1><p class="muted">Your next experience is just a few clicks away.</p>
+<form method="post" class="form">
+<label>Email address<input type="email" name="email" required placeholder="you@example.com"></label>
+<label>Password<input type="password" name="password" required placeholder="Your password"></label>
+<button class="button button-dark full" type="submit">Log in <span>→</span></button>
+</form><p class="auth-switch">New to EventHub? <a href="{{ url_for('register') }}">Create an account</a></p></div></section>
+{% endblock %}

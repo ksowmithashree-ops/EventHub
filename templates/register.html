@@ -1,0 +1,66 @@
+
+{% extends "base.html" %}
+{% block title %}Create account | EventHub{% endblock %}
+
+{% block content %}
+<section class="auth-wrap">
+    <div class="auth-panel">
+
+        <span class="eyebrow dark-eyebrow">JOIN THE COMMUNITY</span>
+
+        <h1>Create your account</h1>
+
+        <p class="muted">
+            Discover events or publish your own experiences.
+        </p>
+
+        <form method="post" class="form">
+
+            <label>
+                Full name
+                <input name="full_name" required maxlength="100"
+                       placeholder="Your name">
+            </label>
+
+            <label>
+                Email address
+                <input type="email" name="email" required
+                       placeholder="you@example.com">
+            </label>
+
+            <label>
+                Phone number
+                <span class="optional">(optional)</span>
+                <input name="phone" maxlength="15"
+                       placeholder="Your phone number">
+            </label>
+
+            <label>
+                Account type
+                <select name="role" required>
+                    <option value="customer">Customer – Book tickets</option>
+                    <option value="organizer">Organizer – Publish events</option>
+                </select>
+            </label>
+
+            <label>
+                Password
+                <input type="password" name="password" required
+                       minlength="8"
+                       placeholder="At least 8 characters">
+            </label>
+
+            <button class="button button-dark full" type="submit">
+                Create account <span>→</span>
+            </button>
+
+        </form>
+
+        <p class="auth-switch">
+            Already have an account?
+            <a href="{{ url_for('login') }}">Log in</a>
+        </p>
+
+    </div>
+</section>
+{% endblock %}
